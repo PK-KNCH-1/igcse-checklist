@@ -8,12 +8,21 @@
 
   const own = SCHOOL_EXAMS.filter((x) => x.s !== 'tamil' && x.s !== 'eng');
   const shared = [
-    { date: '2026-11-02', at: '09:00', s: 'eng', p: 'p1', title: 'Paper 1 (FLE or ESL)', short: 'P1', time: '9:00–11:00 am', dur: '2h' },
-    { date: '2026-11-03', at: '09:00', s: 'tamil', p: 'p1', title: 'Tamil', short: '', time: 'Paper 1 9:00–11:00 am, Paper 2 11:15 am–1:15 pm' },
-    { date: '2026-11-03', at: '09:00', s: 'tamil', p: 'p1', title: 'French', short: '', time: 'Paper 2 9:00–10:00 am, Paper 4 10:15–11:15 am, Paper 1 11:45 am–12:30 pm' },
-    { date: '2026-11-03', at: '09:00', s: 'tamil', p: 'p1', title: 'Hindi', short: '', time: 'Paper 1 9:00–11:00 am, Paper 2 11:15 am–12 noon' },
-    { date: '2026-11-10', at: '12:30', s: 'eng', p: 'p2', title: 'FLE Paper 2', short: 'FLE P2', time: '12:30–2:30 pm', dur: '2h' },
-    { date: '2026-11-10', at: '13:30', s: 'eng', p: 'p2', title: 'ESL Listening', short: 'ESL Listening', time: '1:30–2:30 pm', dur: '1h' },
+    // Model Exam I
+    { x: 'm1', date: '2026-11-02', at: '09:00', s: 'eng', p: 'p1', title: 'Paper 1 (FLE or ESL)', short: 'P1', time: '9:00–11:00 am', dur: '2h' },
+    { x: 'm1', date: '2026-11-03', at: '09:00', s: 'tamil', p: 'p1', title: 'Tamil', short: '', time: 'Paper 1 9:00–11:00 am, Paper 2 11:15 am–1:15 pm' },
+    { x: 'm1', date: '2026-11-03', at: '09:00', s: 'tamil', p: 'p1', title: 'French', short: '', time: 'Paper 2 9:00–10:00 am, Paper 4 10:15–11:15 am, Paper 1 11:45 am–12:30 pm' },
+    { x: 'm1', date: '2026-11-03', at: '09:00', s: 'tamil', p: 'p1', title: 'Hindi', short: '', time: 'Paper 1 9:00–11:00 am, Paper 2 11:15 am–12 noon' },
+    { x: 'm1', date: '2026-11-10', at: '12:30', s: 'eng', p: 'p2', title: 'FLE Paper 2', short: 'FLE P2', time: '12:30–2:30 pm', dur: '2h' },
+    { x: 'm1', date: '2026-11-10', at: '13:30', s: 'eng', p: 'p2', title: 'ESL Listening', short: 'ESL Listening', time: '1:30–2:30 pm', dur: '1h' },
+    // Model Exam II
+    { x: 'm2', date: '2026-12-07', at: '09:00', s: 'eng', p: 'p1', title: 'Paper 1 (FLE or ESL)', short: 'P1', time: '9:00–11:00 am', dur: '2h' },
+    { x: 'm2', date: '2026-12-10', at: '09:00', s: 'tamil', p: 'p1', title: 'Tamil', short: '', time: 'Paper 1 9:00–10:30 am, Paper 2 11:00 am–12:30 pm' },
+    { x: 'm2', date: '2026-12-10', at: '09:00', s: 'tamil', p: 'p1', title: 'French', short: '', time: 'Paper 2 9:00–10:00 am, Paper 4 10:30–11:30 am, Paper 1 1:15–2:30 pm' },
+    { x: 'm2', date: '2026-12-10', at: '09:00', s: 'tamil', p: 'p1', title: 'Hindi', short: '', time: 'Paper 1 9:00–11:00 am, Paper 2 1:15–2:00 pm' },
+    { x: 'm2', date: '2026-12-14', at: '09:00', s: 'eng', p: 'p2', title: 'FLE Paper 2', short: 'FLE P2', time: '9:00–11:00 am', dur: '2h' },
+    { x: 'm2', date: '2026-12-14', at: '09:15', s: 'eng', p: 'p2', title: 'ESL Listening', short: 'ESL Listening', time: '9:15–10:15 am', dur: '1h' },
+    { x: 'm2', date: '2026-12-17', at: '13:00', s: 'tamil', p: 'p1', title: 'French Paper 3 (Speaking)', short: 'French speaking', time: '1:00–2:45 pm', dur: '1h 45m' },
   ];
   const all = own.concat(shared).sort((a, b) => a.date.localeCompare(b.date) || a.at.localeCompare(b.at));
   SCHOOL_EXAMS.splice(0, SCHOOL_EXAMS.length, ...all);

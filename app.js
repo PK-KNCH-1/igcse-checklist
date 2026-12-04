@@ -55,6 +55,14 @@ const FIRST_EXAM = EXAMS[0].date;
 const SCHOOL_BY_DATE = {};
 for (const x of SCHOOL_EXAMS) (SCHOOL_BY_DATE[x.date] = SCHOOL_BY_DATE[x.date] || []).push(x);
 for (const d of Object.keys(SCHOOL_BY_DATE)) SCHOOL_BY_DATE[d].sort((a, b) => a.at.localeCompare(b.at));
+// Which school exam a paper belongs to (Model Exam I, II, …).
+const schoolSet = (x) => SCHOOL_EXAM_SETS[x && x.x] || { name: 'Model exam', full: '' };
+// The one the hero and Stats talk about: the next still to come, otherwise the latest.
+const SCHOOL_EXAM = (() => {
+  const t = todayISO();
+  const list = SCHOOL_EXAMS.slice().sort((a, b) => a.date.localeCompare(b.date));
+  return schoolSet(list.find((x) => x.date >= t) || list[list.length - 1]);
+})();
 // How the Tamil subject reads mid-sentence (a shared copy may call it "the second language").
 const TAMIL_INLINE = SUBJ.tamil.inline || SUBJ.tamil.name;
 
@@ -821,18 +829,23 @@ function schoolHTML() {
   const t = todayISO();
   const list = SCHOOL_EXAMS.filter((x) => x.date >= t).sort((a, b) => a.date.localeCompare(b.date) || a.at.localeCompare(b.at));
   if (!list.length) return '';
-  let prev = '';
-  const rows = list.map((x) => {
-    const first = x.date !== prev;
-    prev = x.date;
-    const d = daysUntil(x.date), dd = dateObj(x.date);
-    return `<li class="${first ? '' : 'sx-more'}${x.date === list[0].date ? ' next' : ''}" style="--sc:${col(x.s, x.p).bg}">
-      <span class="ex-date">${first ? `<b>${dd.getDate()}</b>${dd.toLocaleDateString('en-GB', { weekday: 'short' })}` : ''}</span>
-      <span class="ex-main"><b>${esc(SUBJ[x.s].name)}</b> ${esc(x.title)}<small>${esc(x.dur ? `${x.time}, ${x.dur}` : x.time)}</small></span>
-      <span class="ex-left">${first ? (d === 0 ? '<b>Today</b>' : `<b>${d}</b>${d === 1 ? 'day' : 'days'}`) : ''}</span></li>`;
+  const sets = [...new Set(list.map((x) => x.x))];
+  return sets.map((key) => {
+    const mine = list.filter((x) => x.x === key);
+    const set = schoolSet(mine[0]);
+    let prev = '';
+    const rows = mine.map((x) => {
+      const first = x.date !== prev;
+      prev = x.date;
+      const d = daysUntil(x.date), dd = dateObj(x.date);
+      return `<li class="${first ? '' : 'sx-more'}${x.date === list[0].date ? ' next' : ''}" style="--sc:${col(x.s, x.p).bg}">
+        <span class="ex-date">${first ? `<b>${dd.getDate()}</b>${dd.toLocaleDateString('en-GB', { weekday: 'short' })}` : ''}</span>
+        <span class="ex-main"><b>${esc(SUBJ[x.s].name)}</b> ${esc(x.title)}<small>${esc(x.dur ? `${x.time}, ${x.dur}` : x.time)}</small></span>
+        <span class="ex-left">${first ? (d === 0 ? '<b>Today</b>' : `<b>${d}</b>${d === 1 ? 'day' : 'days'}`) : ''}</span></li>`;
+    }).join('');
+    return `<section class="block"><h2 class="h">${esc(set.name)}</h2><ol class="exams school">${rows}</ol>
+      <p class="fine">${esc(set.full)}, from the school’s timetable. These don’t change your targets or the countdown to your Cambridge papers.</p></section>`;
   }).join('');
-  return `<section class="block"><h2 class="h">${esc(SCHOOL_EXAM.name)}</h2><ol class="exams school">${rows}</ol>
-    <p class="fine">${esc(SCHOOL_EXAM.full)}, from the school’s timetable. These don’t change your targets or the countdown to your Cambridge papers.</p></section>`;
 }
 
 function heroSchoolHTML() {
@@ -841,7 +854,7 @@ function heroSchoolHTML() {
   const n = daysUntil(sd);
   if (n > 30) return '';
   const when = n === 0 ? 'today' : n === 1 ? `tomorrow, ${fmtDate(sd)}` : `in ${n} days, ${fmtDate(sd)}`;
-  return `<button class="hero-school" data-act="stats-open" data-v="school"><b>${esc(SCHOOL_EXAM.name)}</b> ${when}: ${esc(schoolDaySummary(sd))}</button>`;
+  return `<button class="hero-school" data-act="stats-open" data-v="school"><b>${esc(schoolSet(SCHOOL_BY_DATE[sd][0]).name)}</b> ${when}: ${esc(schoolDaySummary(sd))}</button>`;
 }
 
 function heroHTML() {
@@ -1271,7 +1284,7 @@ function renderCalendar() {
       ${cells}
     </div>
     <p class="cal-sum">${monthSum}</p>
-    <div class="cal-legend"><span><i class="lg-today"></i>Today</span><span><i class="lg-exam"></i>Exam day</span>${SCHOOL_EXAMS.length ? `<span><i class="lg-school"></i>${esc(SCHOOL_EXAM.name)}</span>` : ''}<span><i class="lg-rest"></i>Rest day</span></div>`;
+    <div class="cal-legend"><span><i class="lg-today"></i>Today</span><span><i class="lg-exam"></i>Exam day</span>${SCHOOL_EXAMS.length ? `<span><i class="lg-school"></i>Model exam</span>` : ''}<span><i class="lg-rest"></i>Rest day</span></div>`;
 }
 
 function monthSummary(y, m) {
@@ -1306,7 +1319,7 @@ function dayCellHTML(date) {
     + [...new Set(school.map((x) => x.s))].map((s) => `<i class="stag">${SUBJ[s].code}</i>`).join('');
   const frac = planned ? `${done}/${planned}` : (done ? `${done} done` : '');
   const d = dateObj(date);
-  const aria = `${fmtDate(date, 'day')}${exams.length ? ', exam: ' + exams.map((x) => `${SUBJ[x.s].name} ${x.title}`).join(' and ') : ''}${school.length ? `, ${SCHOOL_EXAM.name}: ${schoolDaySummary(date)}` : ''}${e.__rest ? ', rest day' : ''}${sps.length ? `, ${sps.map(spLabel).join(', ')}` : ''}${frac ? `, ${done} done of ${planned} planned` : ''}`;
+  const aria = `${fmtDate(date, 'day')}${exams.length ? ', exam: ' + exams.map((x) => `${SUBJ[x.s].name} ${x.title}`).join(' and ') : ''}${school.length ? `, ${schoolSet(school[0]).name}: ${schoolDaySummary(date)}` : ''}${e.__rest ? ', rest day' : ''}${sps.length ? `, ${sps.map(spLabel).join(', ')}` : ''}${frac ? `, ${done} done of ${planned} planned` : ''}`;
   return `<button class="${cls}" data-day="${date}" data-act="day" aria-label="${esc(aria)}">
     <span class="dnum">${d.getDate()}</span>
     ${xtags ? `<span class="dx">${xtags}</span>` : ''}
@@ -1451,7 +1464,7 @@ function daySheetHTML(S) {
   const exams = EXAMS_BY_DATE[S.date] || [];
   const examHTML = exams.map((x) => `<p class="sheet-exam" style="--sc:${col(x.s, x.p).bg}">Exam: <b>${esc(SUBJ[x.s].name)}</b> ${esc(x.title)}, ${esc(x.code)}, ${esc(x.time ? `${x.time} (${x.dur})` : x.session.toLowerCase())}</p>`).join('');
   const school = SCHOOL_BY_DATE[S.date] || [];
-  const schoolSheet = school.length ? `<div class="sheet-school"><p class="ss-h">${esc(SCHOOL_EXAM.name)}</p><ul>${school.map((x) => `<li style="--sc:${col(x.s, x.p).bg}"><b>${esc(SUBJ[x.s].name)}</b> ${esc(x.title)}<span>${esc(x.dur ? `${x.time} (${x.dur})` : x.time)}</span></li>`).join('')}</ul></div>` : '';
+  const schoolSheet = school.length ? `<div class="sheet-school"><p class="ss-h">${esc(schoolSet(school[0]).name)}</p><ul>${school.map((x) => `<li style="--sc:${col(x.s, x.p).bg}"><b>${esc(SUBJ[x.s].name)}</b> ${esc(x.title)}<span>${esc(x.dur ? `${x.time} (${x.dur})` : x.time)}</span></li>`).join('')}</ul></div>` : '';
   const rows = S.rows.map((r, i) => {
     const { s, p } = splitSp(r.sp);
     return `<div class="dayrow">
@@ -2359,7 +2372,7 @@ async function overviewPDF() {
       doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.setTextColor(...ink);
       doc.text('Countdown: revision plan', M, 14);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...muted);
-      doc.text(`Exported ${fmtDate(todayISO(), 'long')}. Coloured bars are papers planned; red outline is an exam day${SCHOOL_EXAMS.length ? `; blue outline is ${SCHOOL_EXAM.name}` : ''}.`, M, 19);
+      doc.text(`Exported ${fmtDate(todayISO(), 'long')}. Coloured bars are papers planned; red outline is an exam day${SCHOOL_EXAMS.length ? '; blue outline is a school model exam' : ''}.`, M, 19);
       let lx = M;
       SUBJECTS.forEach((s) => {
         const c = col(s.id, null, true).rgb;
