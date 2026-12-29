@@ -132,6 +132,7 @@ const EXAMS = [
 const SCHOOL_EXAM_SETS = {
   m1: { name: 'Model Exam I', full: 'Grade X Model Examination I, November 2026' },
   m2: { name: 'Model Exam II', full: 'Grade X Model Examination II, December 2026' },
+  m3: { name: 'Model Exam III', full: 'Grade X Model Examination III, January 2027' },
 };
 const SCHOOL_EXAMS = [
   { x: 'm1', date: '2026-11-02', at: '09:00', s: 'eng', p: 'p1', title: 'Paper 1 (FLE)', short: 'P1', time: '9:00–11:00 am', dur: '2h' },
@@ -177,6 +178,27 @@ const SCHOOL_EXAMS = [
   { x: 'm2', date: '2026-12-17', at: '13:15', s: 'econ', p: 'p1', title: 'Paper 1', short: 'P1', time: '1:15–2:00 pm', dur: '45m' },
   { x: 'm2', date: '2026-12-18', at: '09:00', s: 'ict', p: 'p2', title: 'Paper 2 Practical A', short: 'P2', time: '9:00–11:15 am', dur: '2h 15m' },
   { x: 'm2', date: '2026-12-18', at: '13:00', s: 'maths', p: 'p2', title: 'Paper 2', short: 'P2', time: '1:00–2:30 pm', dur: '1h 30m' },
+  { x: 'm3', date: '2027-01-04', at: '09:00', s: 'eng', p: 'p1', title: 'Paper 1 (FLE)', short: 'P1', time: '9:00–11:00 am', dur: '2h' },
+  { x: 'm3', date: '2027-01-04', at: '12:30', s: 'eng', p: 'p2', title: 'Paper 2 (FLE)', short: 'P2', time: '12:30–2:30 pm', dur: '2h' },
+  { x: 'm3', date: '2027-01-05', at: '09:00', s: 'maths', p: 'p2', title: 'Paper 2', short: 'P2', time: '9:00–10:30 am', dur: '1h 30m' },
+  { x: 'm3', date: '2027-01-05', at: '10:45', s: 'maths', p: 'p4', title: 'Paper 4', short: 'P4', time: '10:45 am–12:15 pm', dur: '1h 30m' },
+  { x: 'm3', date: '2027-01-05', at: '13:00', s: 'maths', p: 'p6', title: 'Paper 6', short: 'P6', time: '1:00–2:30 pm', dur: '1h 30m' },
+  { x: 'm3', date: '2027-01-06', at: '09:00', s: 'ict', p: 'p3', title: 'Paper 3 Practical B', short: 'P3', time: '9:00–11:15 am', dur: '2h 15m' },
+  { x: 'm3', date: '2027-01-06', at: '13:00', s: 'ict', p: 'p1', title: 'Paper 1 Theory', short: 'P1', time: '1:00–2:30 pm', dur: '1h 30m' },
+  { x: 'm3', date: '2027-01-07', at: '09:00', s: 'ict', p: 'p2', title: 'Paper 2 Practical A', short: 'P2', time: '9:00–11:15 am', dur: '2h 15m' },
+  { x: 'm3', date: '2027-01-08', at: '09:00', s: 'bio', p: 'p2', title: 'Paper 2', short: 'P2', time: '9:00–9:45 am', dur: '45m' },
+  { x: 'm3', date: '2027-01-08', at: '10:15', s: 'bio', p: 'p4', title: 'Paper 4', short: 'P4', time: '10:15–11:30 am', dur: '1h 15m' },
+  { x: 'm3', date: '2027-01-08', at: '13:30', s: 'bio', p: 'p6', title: 'Paper 6', short: 'P6', time: '1:30–2:30 pm', dur: '1h' },
+  { x: 'm3', date: '2027-01-11', at: '09:00', s: 'chem', p: 'p2', title: 'Paper 2', short: 'P2', time: '9:00–9:45 am', dur: '45m' },
+  { x: 'm3', date: '2027-01-11', at: '10:15', s: 'chem', p: 'p4', title: 'Paper 4', short: 'P4', time: '10:15–11:30 am', dur: '1h 15m' },
+  { x: 'm3', date: '2027-01-11', at: '13:30', s: 'chem', p: 'p6', title: 'Paper 6', short: 'P6', time: '1:30–2:30 pm', dur: '1h' },
+  { x: 'm3', date: '2027-01-12', at: '09:00', s: 'econ', p: 'p1', title: 'Paper 1', short: 'P1', time: '9:00–10:00 am', dur: '1h' },
+  { x: 'm3', date: '2027-01-12', at: '10:30', s: 'econ', p: 'p2', title: 'Paper 2', short: 'P2', time: '10:30 am–12:30 pm', dur: '2h' },
+  { x: 'm3', date: '2027-01-18', at: '09:00', s: 'tamil', p: 'p1', title: 'Paper 1', short: 'P1', time: '9:00–10:30 am', dur: '1h 30m' },
+  { x: 'm3', date: '2027-01-18', at: '11:00', s: 'tamil', p: 'p2', title: 'Paper 2', short: 'P2', time: '11:00 am–12:30 pm', dur: '1h 30m' },
+  { x: 'm3', date: '2027-01-19', at: '09:00', s: 'phys', p: 'p2', title: 'Paper 2', short: 'P2', time: '9:00–9:45 am', dur: '45m' },
+  { x: 'm3', date: '2027-01-19', at: '10:15', s: 'phys', p: 'p4', title: 'Paper 4', short: 'P4', time: '10:15–11:30 am', dur: '1h 15m' },
+  { x: 'm3', date: '2027-01-19', at: '13:30', s: 'phys', p: 'p6', title: 'Paper 6', short: 'P6', time: '1:30–2:30 pm', dur: '1h' },
 ];
 
 /* Calendar range shown in the app (inclusive months). */
